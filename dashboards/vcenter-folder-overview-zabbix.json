@@ -1,0 +1,5121 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "vcenter-folder-overview-zabbix",
+    "namespace": "default"
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "editable": true,
+    "elements": {
+      "panel-10": {
+        "kind": "Panel",
+        "spec": {
+          "id": 10,
+          "title": "CPU Usage",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "CPU usage"
+                        },
+                        "itemTag": {
+                          "filter": "component: cpu"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "hertz",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-11": {
+        "kind": "Panel",
+        "spec": {
+          "id": 11,
+          "title": "Total FS",
+          "description": "Sum of all filesystems (overlay/container mounts excluded).",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/^Total disk space on \\[(?!.*(overlay|containers|docker)).*\\]$/"
+                        },
+                        "itemTag": {
+                          "filter": "component: filesystem"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "value",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "bytes",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-12": {
+        "kind": "Panel",
+        "spec": {
+          "id": 12,
+          "title": "Used FS",
+          "description": "Sum of all filesystems (overlay/container mounts excluded).",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/^Used disk space on \\[(?!.*(overlay|containers|docker)).*\\]$/"
+                        },
+                        "itemTag": {
+                          "filter": "component: filesystem"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "bytes",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-13": {
+        "kind": "Panel",
+        "spec": {
+          "id": 13,
+          "title": "VM's States",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "VM state"
+                        },
+                        "itemTag": {
+                          "filter": "component: health"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "mappings": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "0": {
+                          "text": "Not Running",
+                          "color": "dark-red",
+                          "index": 1
+                        },
+                        "1": {
+                          "text": "Resetting",
+                          "color": "orange",
+                          "index": 3
+                        },
+                        "2": {
+                          "text": "Running",
+                          "color": "blue",
+                          "index": 0
+                        },
+                        "3": {
+                          "text": "Shutting Down",
+                          "color": "dark-orange",
+                          "index": 2
+                        },
+                        "4": {
+                          "text": "Standby",
+                          "color": "yellow",
+                          "index": 4
+                        },
+                        "5": {
+                          "text": "Unknown",
+                          "color": "purple",
+                          "index": 5
+                        }
+                      }
+                    }
+                  ],
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-18": {
+        "kind": "Panel",
+        "spec": {
+          "id": 18,
+          "title": "Top CPU Usage",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Filter",
+                              "defaultParams": [
+                                5,
+                                "avg"
+                              ],
+                              "name": "top",
+                              "params": [
+                                {
+                                  "name": "number",
+                                  "type": "int"
+                                },
+                                {
+                                  "name": "value",
+                                  "options": [
+                                    "avg",
+                                    "min",
+                                    "max",
+                                    "sum",
+                                    "count",
+                                    "median",
+                                    "first",
+                                    "last"
+                                  ],
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "12",
+                              "last"
+                            ],
+                            "text": "top(12, last)"
+                          },
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "CPU usage in percent"
+                        },
+                        "itemTag": {
+                          "filter": "component: cpu"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "inverted",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": true,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      },
+                      {
+                        "value": 70,
+                        "color": "yellow"
+                      },
+                      {
+                        "value": 80,
+                        "color": "orange"
+                      },
+                      {
+                        "value": 90,
+                        "color": "dark-red"
+                      }
+                    ]
+                  },
+                  "fieldMinMax": false
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "Problems",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": ""
+                        },
+                        "itemTag": {
+                          "filter": ""
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "acknowledged": 2,
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "hostProxy": false,
+                          "hostsInMaintenance": false,
+                          "limit": 1001,
+                          "minSeverity": 0,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "sortProblems": "default",
+                          "useTimeRange": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "5",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "showProblems": "problems",
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "alexanderzobnin-zabbix-triggers-panel",
+            "version": "6.3.2",
+            "spec": {
+              "options": {
+                "ackEventColor": "rgb(56, 219, 156)",
+                "ackField": false,
+                "ageField": true,
+                "allowDangerousHTML": false,
+                "customLastChangeFormat": false,
+                "customTagColumns": "",
+                "descriptionAtNewLine": false,
+                "descriptionField": true,
+                "fontSize": "100%",
+                "highlightBackground": true,
+                "highlightNewEvents": true,
+                "highlightNewerThan": "1h",
+                "hostField": true,
+                "hostGroups": false,
+                "hostProxy": false,
+                "hostTechNameField": false,
+                "lastChangeFormat": "",
+                "layout": "list",
+                "markAckEvents": true,
+                "okEventColor": "rgb(56, 189, 113)",
+                "opdataField": true,
+                "pageSize": 10,
+                "problemTimeline": true,
+                "severityField": true,
+                "showDatasourceName": false,
+                "showTags": false,
+                "sortProblems": "lastchange",
+                "statusField": true,
+                "statusIcon": false,
+                "triggerSeverity": [
+                  {
+                    "color": "rgb(108, 108, 108)",
+                    "priority": 0,
+                    "severity": "Not classified",
+                    "show": true
+                  },
+                  {
+                    "color": "rgb(120, 158, 183)",
+                    "priority": 1,
+                    "severity": "Information",
+                    "show": true
+                  },
+                  {
+                    "color": "#5794F2",
+                    "priority": 2,
+                    "severity": "Warning",
+                    "show": true
+                  },
+                  {
+                    "color": "#FADE2A",
+                    "priority": 3,
+                    "severity": "Average",
+                    "show": true
+                  },
+                  {
+                    "color": "#FF9830",
+                    "priority": 4,
+                    "severity": "High",
+                    "show": true
+                  },
+                  {
+                    "color": "rgb(215, 0, 0)",
+                    "priority": 5,
+                    "severity": "Disaster",
+                    "show": true
+                  }
+                ]
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-20": {
+        "kind": "Panel",
+        "spec": {
+          "id": 20,
+          "title": "FileSystem",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Filter",
+                              "defaultParams": [
+                                5,
+                                "avg"
+                              ],
+                              "name": "top",
+                              "params": [
+                                {
+                                  "name": "number",
+                                  "type": "int"
+                                },
+                                {
+                                  "name": "value",
+                                  "options": [
+                                    "avg",
+                                    "min",
+                                    "max",
+                                    "sum",
+                                    "count",
+                                    "median",
+                                    "first",
+                                    "last"
+                                  ],
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "1000",
+                              "last"
+                            ],
+                            "text": "top(1000, last)"
+                          },
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "$__zbx_host_name: $__zbx_item_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/^Used(?!.*(overlay|containers|docker|boot)).*\\(percentage\\)$/"
+                        },
+                        "itemTag": {
+                          "filter": "component: filesystem"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "displayMode": "gradient",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 16,
+                "minVizWidth": 8,
+                "namePlacement": "auto",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      },
+                      {
+                        "value": 70,
+                        "color": "dark-blue"
+                      },
+                      {
+                        "value": 80,
+                        "color": "orange"
+                      },
+                      {
+                        "value": 90,
+                        "color": "dark-red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "fieldMinMax": true
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-22": {
+        "kind": "Panel",
+        "spec": {
+          "id": 22,
+          "title": "Top Memory Usage",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Filter",
+                              "defaultParams": [
+                                5,
+                                "avg"
+                              ],
+                              "name": "top",
+                              "params": [
+                                {
+                                  "name": "number",
+                                  "type": "int"
+                                },
+                                {
+                                  "name": "value",
+                                  "options": [
+                                    "avg",
+                                    "min",
+                                    "max",
+                                    "sum",
+                                    "count",
+                                    "median",
+                                    "first",
+                                    "last"
+                                  ],
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "12",
+                              "last"
+                            ],
+                            "text": "top(12, last)"
+                          },
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Used Memory In Percent"
+                        },
+                        "itemTag": {
+                          "filter": "component: memory"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "gauge",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "barShape": "rounded",
+                "barWidthFactor": 0.17,
+                "effects": {
+                  "barGlow": true,
+                  "centerGlow": true,
+                  "gradient": false
+                },
+                "endpointMarker": "glow",
+                "minVizHeight": 75,
+                "minVizWidth": 75,
+                "orientation": "auto",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "segmentCount": 56,
+                "segmentSpacing": 0.3,
+                "shape": "circle",
+                "showThresholdLabels": false,
+                "showThresholdMarkers": true,
+                "sizing": "auto",
+                "sparkline": true,
+                "textMode": "auto"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      },
+                      {
+                        "value": 70,
+                        "color": "#EAB839"
+                      },
+                      {
+                        "value": 80,
+                        "color": "#EF843C"
+                      },
+                      {
+                        "value": 90,
+                        "color": "dark-red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "fieldMinMax": false
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-23": {
+        "kind": "Panel",
+        "spec": {
+          "id": 23,
+          "title": "Total Used Host Memory",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Host memory usage"
+                        },
+                        "itemTag": {
+                          "filter": "component: memory"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "bytes",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-24": {
+        "kind": "Panel",
+        "spec": {
+          "id": 24,
+          "title": "Count Machines",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "VM state"
+                        },
+                        "itemTag": {
+                          "filter": "/.*/"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "count"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "none",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-26": {
+        "kind": "Panel",
+        "spec": {
+          "id": 26,
+          "title": "CPU Cores",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Number of virtual CPUs"
+                        },
+                        "itemTag": {
+                          "filter": "component: cpu"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "none",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-27": {
+        "kind": "Panel",
+        "spec": {
+          "id": 27,
+          "title": "Live OPS",
+          "description": "Total write operations per second.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/^Average number of writes to the /"
+                        },
+                        "itemTag": {
+                          "filter": "component: disk"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "iops",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-28": {
+        "kind": "Panel",
+        "spec": {
+          "id": 28,
+          "title": "Live IPS",
+          "description": "Total read operations per second.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/^Average number of reads from the /"
+                        },
+                        "itemTag": {
+                          "filter": "component: disk"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "iops",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-3": {
+        "kind": "Panel",
+        "spec": {
+          "id": 3,
+          "title": "All Status",
+          "description": "Per-host capacity. Disk columns sum the mounts listed in the transformations (overlay/container mounts excluded).",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^${subgroup:regex} \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Number of virtual CPUs"
+                        },
+                        "itemTag": {
+                          "filter": "component: cpu"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${subgroup:regex} \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "CPU usage"
+                        },
+                        "itemTag": {
+                          "filter": "component: cpu"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${subgroup:regex} \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Memory size"
+                        },
+                        "itemTag": {
+                          "filter": "component: memory"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "C",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${subgroup:regex} \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Used Memory In GB"
+                        },
+                        "itemTag": {
+                          "filter": "component: memory"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "D",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${subgroup:regex} \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Host memory usage"
+                        },
+                        "itemTag": {
+                          "filter": "component: memory"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "E",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${subgroup:regex} \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/^Total disk space on \\[(?!.*(overlay|containers|docker)).*\\]$/"
+                        },
+                        "itemTag": {
+                          "filter": "component: filesystem"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "F",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${subgroup:regex} \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/^Used disk space on \\[(?!.*(overlay|containers|docker)).*\\]$/"
+                        },
+                        "itemTag": {
+                          "filter": "component: filesystem"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "G",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${subgroup:regex} \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/^Free disk space on \\[(?!.*(overlay|containers|docker)).*\\]$/"
+                        },
+                        "itemTag": {
+                          "filter": "component: filesystem"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "H",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${subgroup:regex} \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/datastore/"
+                        },
+                        "itemTag": {
+                          "filter": ""
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "2",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "I",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "joinByLabels",
+                  "spec": {
+                    "options": {
+                      "join": [
+                        "host"
+                      ],
+                      "value": "item"
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "renameByRegex",
+                  "spec": {
+                    "options": {
+                      "regex": "^datastore:.*\\[(scsi\\d+:\\d+)\\]$",
+                      "renamePattern": "$1"
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "groupBy",
+                  "spec": {
+                    "options": {
+                      "fields": {
+                        "CPU usage": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/app]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/boot/efi]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/boot]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/common]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/data]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/grub]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/home]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/mnt/harddisk]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/opt]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/partB]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/persist]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/secure]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/spare]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/srv/pgsql]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/srv]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/tandberg]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/tmp]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/usr]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/var/lib]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/var/log]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/var/tmp]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/var]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [/volatile]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [C:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [D:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [E:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [F:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [G:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [H:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [I:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [J:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [K:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [L:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [M:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [N:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [O:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [P:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [Q:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [R:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [S:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [T:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [U:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [V:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [W:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [X:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [Y:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Free disk space on [Z:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Host memory usage": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Memory size": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Number of virtual CPUs": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/app]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/boot/efi]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/boot]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/common]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/data]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/grub]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/home]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/mnt/harddisk]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/opt]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/partB]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/persist]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/secure]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/spare]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/srv/pgsql]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/srv]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/tandberg]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/tmp]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/usr]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/var/lib]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/var/log]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/var/tmp]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/var]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [/volatile]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [C:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [D:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [E:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [F:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [G:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [H:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [I:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [J:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [K:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [L:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [M:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [N:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [O:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [P:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [Q:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [R:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [S:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [T:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [U:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [V:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [W:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [X:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [Y:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Total disk space on [Z:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used Memory In GB": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/app]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/boot/efi]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/boot]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/common]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/data]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/grub]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/home]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/mnt/harddisk]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/opt]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/partB]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/persist]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/secure]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/spare]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/srv/pgsql]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/srv]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/tandberg]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/tmp]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/usr]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/var/lib]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/var/log]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/var/tmp]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/var]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [/volatile]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [C:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [D:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [E:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [F:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [G:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [H:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [I:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [J:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [K:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [L:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [M:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [N:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [O:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [P:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [Q:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [R:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [S:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [T:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [U:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [V:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [W:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [X:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [Y:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "Used disk space on [Z:\\]": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "host": {
+                          "aggregations": [],
+                          "operation": "groupby"
+                        },
+                        "scsi0:0": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:1": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:10": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:11": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:12": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:13": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:14": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:15": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:2": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:3": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:4": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:5": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:6": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:7": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:8": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        },
+                        "scsi0:9": {
+                          "aggregations": [
+                            "lastNotNull"
+                          ],
+                          "operation": "aggregate"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "calculateField",
+                  "spec": {
+                    "options": {
+                      "alias": "Total Disk",
+                      "mode": "reduceRow",
+                      "reduce": {
+                        "include": [
+                          "Total disk space on [/] (lastNotNull)",
+                          "Total disk space on [/boot] (lastNotNull)",
+                          "Total disk space on [/boot/efi] (lastNotNull)",
+                          "Total disk space on [/home] (lastNotNull)",
+                          "Total disk space on [/opt] (lastNotNull)",
+                          "Total disk space on [/usr] (lastNotNull)",
+                          "Total disk space on [/srv] (lastNotNull)",
+                          "Total disk space on [/tmp] (lastNotNull)",
+                          "Total disk space on [/var] (lastNotNull)",
+                          "Total disk space on [/var/lib] (lastNotNull)",
+                          "Total disk space on [/var/log] (lastNotNull)",
+                          "Total disk space on [/var/tmp] (lastNotNull)",
+                          "Total disk space on [/data] (lastNotNull)",
+                          "Total disk space on [/app] (lastNotNull)",
+                          "Total disk space on [/srv/pgsql] (lastNotNull)",
+                          "Total disk space on [/tandberg] (lastNotNull)",
+                          "Total disk space on [/mnt/harddisk] (lastNotNull)",
+                          "Total disk space on [/partB] (lastNotNull)",
+                          "Total disk space on [/grub] (lastNotNull)",
+                          "Total disk space on [/common] (lastNotNull)",
+                          "Total disk space on [/spare] (lastNotNull)",
+                          "Total disk space on [/persist] (lastNotNull)",
+                          "Total disk space on [/volatile] (lastNotNull)",
+                          "Total disk space on [/secure] (lastNotNull)",
+                          "Total disk space on [C:\\] (lastNotNull)",
+                          "Total disk space on [D:\\] (lastNotNull)",
+                          "Total disk space on [E:\\] (lastNotNull)",
+                          "Total disk space on [F:\\] (lastNotNull)",
+                          "Total disk space on [G:\\] (lastNotNull)",
+                          "Total disk space on [H:\\] (lastNotNull)",
+                          "Total disk space on [I:\\] (lastNotNull)",
+                          "Total disk space on [J:\\] (lastNotNull)",
+                          "Total disk space on [K:\\] (lastNotNull)",
+                          "Total disk space on [L:\\] (lastNotNull)",
+                          "Total disk space on [M:\\] (lastNotNull)",
+                          "Total disk space on [N:\\] (lastNotNull)",
+                          "Total disk space on [O:\\] (lastNotNull)",
+                          "Total disk space on [P:\\] (lastNotNull)",
+                          "Total disk space on [Q:\\] (lastNotNull)",
+                          "Total disk space on [R:\\] (lastNotNull)",
+                          "Total disk space on [S:\\] (lastNotNull)",
+                          "Total disk space on [T:\\] (lastNotNull)",
+                          "Total disk space on [U:\\] (lastNotNull)",
+                          "Total disk space on [V:\\] (lastNotNull)",
+                          "Total disk space on [W:\\] (lastNotNull)",
+                          "Total disk space on [X:\\] (lastNotNull)",
+                          "Total disk space on [Y:\\] (lastNotNull)",
+                          "Total disk space on [Z:\\] (lastNotNull)"
+                        ],
+                        "reducer": "sum"
+                      },
+                      "replaceFields": false
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "calculateField",
+                  "spec": {
+                    "options": {
+                      "alias": "Used Disk",
+                      "mode": "reduceRow",
+                      "reduce": {
+                        "include": [
+                          "Used disk space on [/] (lastNotNull)",
+                          "Used disk space on [/boot] (lastNotNull)",
+                          "Used disk space on [/boot/efi] (lastNotNull)",
+                          "Used disk space on [/home] (lastNotNull)",
+                          "Used disk space on [/opt] (lastNotNull)",
+                          "Used disk space on [/usr] (lastNotNull)",
+                          "Used disk space on [/srv] (lastNotNull)",
+                          "Used disk space on [/tmp] (lastNotNull)",
+                          "Used disk space on [/var] (lastNotNull)",
+                          "Used disk space on [/var/lib] (lastNotNull)",
+                          "Used disk space on [/var/log] (lastNotNull)",
+                          "Used disk space on [/var/tmp] (lastNotNull)",
+                          "Used disk space on [/data] (lastNotNull)",
+                          "Used disk space on [/app] (lastNotNull)",
+                          "Used disk space on [/srv/pgsql] (lastNotNull)",
+                          "Used disk space on [/tandberg] (lastNotNull)",
+                          "Used disk space on [/mnt/harddisk] (lastNotNull)",
+                          "Used disk space on [/partB] (lastNotNull)",
+                          "Used disk space on [/grub] (lastNotNull)",
+                          "Used disk space on [/common] (lastNotNull)",
+                          "Used disk space on [/spare] (lastNotNull)",
+                          "Used disk space on [/persist] (lastNotNull)",
+                          "Used disk space on [/volatile] (lastNotNull)",
+                          "Used disk space on [/secure] (lastNotNull)",
+                          "Used disk space on [C:\\] (lastNotNull)",
+                          "Used disk space on [D:\\] (lastNotNull)",
+                          "Used disk space on [E:\\] (lastNotNull)",
+                          "Used disk space on [F:\\] (lastNotNull)",
+                          "Used disk space on [G:\\] (lastNotNull)",
+                          "Used disk space on [H:\\] (lastNotNull)",
+                          "Used disk space on [I:\\] (lastNotNull)",
+                          "Used disk space on [J:\\] (lastNotNull)",
+                          "Used disk space on [K:\\] (lastNotNull)",
+                          "Used disk space on [L:\\] (lastNotNull)",
+                          "Used disk space on [M:\\] (lastNotNull)",
+                          "Used disk space on [N:\\] (lastNotNull)",
+                          "Used disk space on [O:\\] (lastNotNull)",
+                          "Used disk space on [P:\\] (lastNotNull)",
+                          "Used disk space on [Q:\\] (lastNotNull)",
+                          "Used disk space on [R:\\] (lastNotNull)",
+                          "Used disk space on [S:\\] (lastNotNull)",
+                          "Used disk space on [T:\\] (lastNotNull)",
+                          "Used disk space on [U:\\] (lastNotNull)",
+                          "Used disk space on [V:\\] (lastNotNull)",
+                          "Used disk space on [W:\\] (lastNotNull)",
+                          "Used disk space on [X:\\] (lastNotNull)",
+                          "Used disk space on [Y:\\] (lastNotNull)",
+                          "Used disk space on [Z:\\] (lastNotNull)"
+                        ],
+                        "reducer": "sum"
+                      },
+                      "replaceFields": false
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "calculateField",
+                  "spec": {
+                    "options": {
+                      "alias": "Free Disk",
+                      "mode": "reduceRow",
+                      "reduce": {
+                        "include": [
+                          "Free disk space on [/] (lastNotNull)",
+                          "Free disk space on [/boot] (lastNotNull)",
+                          "Free disk space on [/boot/efi] (lastNotNull)",
+                          "Free disk space on [/home] (lastNotNull)",
+                          "Free disk space on [/opt] (lastNotNull)",
+                          "Free disk space on [/usr] (lastNotNull)",
+                          "Free disk space on [/srv] (lastNotNull)",
+                          "Free disk space on [/tmp] (lastNotNull)",
+                          "Free disk space on [/var] (lastNotNull)",
+                          "Free disk space on [/var/lib] (lastNotNull)",
+                          "Free disk space on [/var/log] (lastNotNull)",
+                          "Free disk space on [/var/tmp] (lastNotNull)",
+                          "Free disk space on [/data] (lastNotNull)",
+                          "Free disk space on [/app] (lastNotNull)",
+                          "Free disk space on [/srv/pgsql] (lastNotNull)",
+                          "Free disk space on [/tandberg] (lastNotNull)",
+                          "Free disk space on [/mnt/harddisk] (lastNotNull)",
+                          "Free disk space on [/partB] (lastNotNull)",
+                          "Free disk space on [/grub] (lastNotNull)",
+                          "Free disk space on [/common] (lastNotNull)",
+                          "Free disk space on [/spare] (lastNotNull)",
+                          "Free disk space on [/persist] (lastNotNull)",
+                          "Free disk space on [/volatile] (lastNotNull)",
+                          "Free disk space on [/secure] (lastNotNull)",
+                          "Free disk space on [C:\\] (lastNotNull)",
+                          "Free disk space on [D:\\] (lastNotNull)",
+                          "Free disk space on [E:\\] (lastNotNull)",
+                          "Free disk space on [F:\\] (lastNotNull)",
+                          "Free disk space on [G:\\] (lastNotNull)",
+                          "Free disk space on [H:\\] (lastNotNull)",
+                          "Free disk space on [I:\\] (lastNotNull)",
+                          "Free disk space on [J:\\] (lastNotNull)",
+                          "Free disk space on [K:\\] (lastNotNull)",
+                          "Free disk space on [L:\\] (lastNotNull)",
+                          "Free disk space on [M:\\] (lastNotNull)",
+                          "Free disk space on [N:\\] (lastNotNull)",
+                          "Free disk space on [O:\\] (lastNotNull)",
+                          "Free disk space on [P:\\] (lastNotNull)",
+                          "Free disk space on [Q:\\] (lastNotNull)",
+                          "Free disk space on [R:\\] (lastNotNull)",
+                          "Free disk space on [S:\\] (lastNotNull)",
+                          "Free disk space on [T:\\] (lastNotNull)",
+                          "Free disk space on [U:\\] (lastNotNull)",
+                          "Free disk space on [V:\\] (lastNotNull)",
+                          "Free disk space on [W:\\] (lastNotNull)",
+                          "Free disk space on [X:\\] (lastNotNull)",
+                          "Free disk space on [Y:\\] (lastNotNull)",
+                          "Free disk space on [Z:\\] (lastNotNull)"
+                        ],
+                        "reducer": "sum"
+                      },
+                      "replaceFields": false
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "filterFieldsByName",
+                  "spec": {
+                    "options": {
+                      "include": {
+                        "names": [
+                          "host",
+                          "Number of virtual CPUs (lastNotNull)",
+                          "CPU usage (lastNotNull)",
+                          "Memory size (lastNotNull)",
+                          "Used Memory In GB (lastNotNull)",
+                          "Host memory usage (lastNotNull)",
+                          "Total Disk",
+                          "Used Disk",
+                          "Free Disk",
+                          "scsi0:0 (lastNotNull)",
+                          "scsi0:1 (lastNotNull)",
+                          "scsi0:2 (lastNotNull)",
+                          "scsi0:3 (lastNotNull)",
+                          "scsi0:4 (lastNotNull)",
+                          "scsi0:5 (lastNotNull)",
+                          "scsi0:6 (lastNotNull)",
+                          "scsi0:7 (lastNotNull)",
+                          "scsi0:8 (lastNotNull)",
+                          "scsi0:9 (lastNotNull)",
+                          "scsi0:10 (lastNotNull)",
+                          "scsi0:11 (lastNotNull)",
+                          "scsi0:12 (lastNotNull)",
+                          "scsi0:13 (lastNotNull)",
+                          "scsi0:14 (lastNotNull)",
+                          "scsi0:15 (lastNotNull)"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "organize",
+                  "spec": {
+                    "options": {
+                      "excludeByName": {
+                        "scsi0:0 (lastNotNull) 10": true,
+                        "scsi0:0 (lastNotNull) 11": true,
+                        "scsi0:0 (lastNotNull) 12": true,
+                        "scsi0:0 (lastNotNull) 13": true,
+                        "scsi0:0 (lastNotNull) 14": true,
+                        "scsi0:0 (lastNotNull) 15": true,
+                        "scsi0:0 (lastNotNull) 16": true,
+                        "scsi0:0 (lastNotNull) 2": true,
+                        "scsi0:0 (lastNotNull) 3": true,
+                        "scsi0:0 (lastNotNull) 4": true,
+                        "scsi0:0 (lastNotNull) 5": true,
+                        "scsi0:0 (lastNotNull) 6": true,
+                        "scsi0:0 (lastNotNull) 7": true,
+                        "scsi0:0 (lastNotNull) 8": true,
+                        "scsi0:0 (lastNotNull) 9": true,
+                        "scsi0:1 (lastNotNull) 10": true,
+                        "scsi0:1 (lastNotNull) 11": true,
+                        "scsi0:1 (lastNotNull) 12": true,
+                        "scsi0:1 (lastNotNull) 13": true,
+                        "scsi0:1 (lastNotNull) 14": true,
+                        "scsi0:1 (lastNotNull) 15": true,
+                        "scsi0:1 (lastNotNull) 16": true,
+                        "scsi0:1 (lastNotNull) 2": true,
+                        "scsi0:1 (lastNotNull) 3": true,
+                        "scsi0:1 (lastNotNull) 4": true,
+                        "scsi0:1 (lastNotNull) 5": true,
+                        "scsi0:1 (lastNotNull) 6": true,
+                        "scsi0:1 (lastNotNull) 7": true,
+                        "scsi0:1 (lastNotNull) 8": true,
+                        "scsi0:1 (lastNotNull) 9": true,
+                        "scsi0:10 (lastNotNull) 10": true,
+                        "scsi0:10 (lastNotNull) 11": true,
+                        "scsi0:10 (lastNotNull) 12": true,
+                        "scsi0:10 (lastNotNull) 13": true,
+                        "scsi0:10 (lastNotNull) 14": true,
+                        "scsi0:10 (lastNotNull) 15": true,
+                        "scsi0:10 (lastNotNull) 16": true,
+                        "scsi0:10 (lastNotNull) 2": true,
+                        "scsi0:10 (lastNotNull) 3": true,
+                        "scsi0:10 (lastNotNull) 4": true,
+                        "scsi0:10 (lastNotNull) 5": true,
+                        "scsi0:10 (lastNotNull) 6": true,
+                        "scsi0:10 (lastNotNull) 7": true,
+                        "scsi0:10 (lastNotNull) 8": true,
+                        "scsi0:10 (lastNotNull) 9": true,
+                        "scsi0:11 (lastNotNull) 10": true,
+                        "scsi0:11 (lastNotNull) 11": true,
+                        "scsi0:11 (lastNotNull) 12": true,
+                        "scsi0:11 (lastNotNull) 13": true,
+                        "scsi0:11 (lastNotNull) 14": true,
+                        "scsi0:11 (lastNotNull) 15": true,
+                        "scsi0:11 (lastNotNull) 16": true,
+                        "scsi0:11 (lastNotNull) 2": true,
+                        "scsi0:11 (lastNotNull) 3": true,
+                        "scsi0:11 (lastNotNull) 4": true,
+                        "scsi0:11 (lastNotNull) 5": true,
+                        "scsi0:11 (lastNotNull) 6": true,
+                        "scsi0:11 (lastNotNull) 7": true,
+                        "scsi0:11 (lastNotNull) 8": true,
+                        "scsi0:11 (lastNotNull) 9": true,
+                        "scsi0:12 (lastNotNull) 10": true,
+                        "scsi0:12 (lastNotNull) 11": true,
+                        "scsi0:12 (lastNotNull) 12": true,
+                        "scsi0:12 (lastNotNull) 13": true,
+                        "scsi0:12 (lastNotNull) 14": true,
+                        "scsi0:12 (lastNotNull) 15": true,
+                        "scsi0:12 (lastNotNull) 16": true,
+                        "scsi0:12 (lastNotNull) 2": true,
+                        "scsi0:12 (lastNotNull) 3": true,
+                        "scsi0:12 (lastNotNull) 4": true,
+                        "scsi0:12 (lastNotNull) 5": true,
+                        "scsi0:12 (lastNotNull) 6": true,
+                        "scsi0:12 (lastNotNull) 7": true,
+                        "scsi0:12 (lastNotNull) 8": true,
+                        "scsi0:12 (lastNotNull) 9": true,
+                        "scsi0:13 (lastNotNull) 10": true,
+                        "scsi0:13 (lastNotNull) 11": true,
+                        "scsi0:13 (lastNotNull) 12": true,
+                        "scsi0:13 (lastNotNull) 13": true,
+                        "scsi0:13 (lastNotNull) 14": true,
+                        "scsi0:13 (lastNotNull) 15": true,
+                        "scsi0:13 (lastNotNull) 16": true,
+                        "scsi0:13 (lastNotNull) 2": true,
+                        "scsi0:13 (lastNotNull) 3": true,
+                        "scsi0:13 (lastNotNull) 4": true,
+                        "scsi0:13 (lastNotNull) 5": true,
+                        "scsi0:13 (lastNotNull) 6": true,
+                        "scsi0:13 (lastNotNull) 7": true,
+                        "scsi0:13 (lastNotNull) 8": true,
+                        "scsi0:13 (lastNotNull) 9": true,
+                        "scsi0:14 (lastNotNull) 10": true,
+                        "scsi0:14 (lastNotNull) 11": true,
+                        "scsi0:14 (lastNotNull) 12": true,
+                        "scsi0:14 (lastNotNull) 13": true,
+                        "scsi0:14 (lastNotNull) 14": true,
+                        "scsi0:14 (lastNotNull) 15": true,
+                        "scsi0:14 (lastNotNull) 16": true,
+                        "scsi0:14 (lastNotNull) 2": true,
+                        "scsi0:14 (lastNotNull) 3": true,
+                        "scsi0:14 (lastNotNull) 4": true,
+                        "scsi0:14 (lastNotNull) 5": true,
+                        "scsi0:14 (lastNotNull) 6": true,
+                        "scsi0:14 (lastNotNull) 7": true,
+                        "scsi0:14 (lastNotNull) 8": true,
+                        "scsi0:14 (lastNotNull) 9": true,
+                        "scsi0:15 (lastNotNull) 10": true,
+                        "scsi0:15 (lastNotNull) 11": true,
+                        "scsi0:15 (lastNotNull) 12": true,
+                        "scsi0:15 (lastNotNull) 13": true,
+                        "scsi0:15 (lastNotNull) 14": true,
+                        "scsi0:15 (lastNotNull) 15": true,
+                        "scsi0:15 (lastNotNull) 16": true,
+                        "scsi0:15 (lastNotNull) 2": true,
+                        "scsi0:15 (lastNotNull) 3": true,
+                        "scsi0:15 (lastNotNull) 4": true,
+                        "scsi0:15 (lastNotNull) 5": true,
+                        "scsi0:15 (lastNotNull) 6": true,
+                        "scsi0:15 (lastNotNull) 7": true,
+                        "scsi0:15 (lastNotNull) 8": true,
+                        "scsi0:15 (lastNotNull) 9": true,
+                        "scsi0:2 (lastNotNull) 10": true,
+                        "scsi0:2 (lastNotNull) 11": true,
+                        "scsi0:2 (lastNotNull) 12": true,
+                        "scsi0:2 (lastNotNull) 13": true,
+                        "scsi0:2 (lastNotNull) 14": true,
+                        "scsi0:2 (lastNotNull) 15": true,
+                        "scsi0:2 (lastNotNull) 16": true,
+                        "scsi0:2 (lastNotNull) 2": true,
+                        "scsi0:2 (lastNotNull) 3": true,
+                        "scsi0:2 (lastNotNull) 4": true,
+                        "scsi0:2 (lastNotNull) 5": true,
+                        "scsi0:2 (lastNotNull) 6": true,
+                        "scsi0:2 (lastNotNull) 7": true,
+                        "scsi0:2 (lastNotNull) 8": true,
+                        "scsi0:2 (lastNotNull) 9": true,
+                        "scsi0:3 (lastNotNull) 10": true,
+                        "scsi0:3 (lastNotNull) 11": true,
+                        "scsi0:3 (lastNotNull) 12": true,
+                        "scsi0:3 (lastNotNull) 13": true,
+                        "scsi0:3 (lastNotNull) 14": true,
+                        "scsi0:3 (lastNotNull) 15": true,
+                        "scsi0:3 (lastNotNull) 16": true,
+                        "scsi0:3 (lastNotNull) 2": true,
+                        "scsi0:3 (lastNotNull) 3": true,
+                        "scsi0:3 (lastNotNull) 4": true,
+                        "scsi0:3 (lastNotNull) 5": true,
+                        "scsi0:3 (lastNotNull) 6": true,
+                        "scsi0:3 (lastNotNull) 7": true,
+                        "scsi0:3 (lastNotNull) 8": true,
+                        "scsi0:3 (lastNotNull) 9": true,
+                        "scsi0:4 (lastNotNull) 10": true,
+                        "scsi0:4 (lastNotNull) 11": true,
+                        "scsi0:4 (lastNotNull) 12": true,
+                        "scsi0:4 (lastNotNull) 13": true,
+                        "scsi0:4 (lastNotNull) 14": true,
+                        "scsi0:4 (lastNotNull) 15": true,
+                        "scsi0:4 (lastNotNull) 16": true,
+                        "scsi0:4 (lastNotNull) 2": true,
+                        "scsi0:4 (lastNotNull) 3": true,
+                        "scsi0:4 (lastNotNull) 4": true,
+                        "scsi0:4 (lastNotNull) 5": true,
+                        "scsi0:4 (lastNotNull) 6": true,
+                        "scsi0:4 (lastNotNull) 7": true,
+                        "scsi0:4 (lastNotNull) 8": true,
+                        "scsi0:4 (lastNotNull) 9": true,
+                        "scsi0:5 (lastNotNull) 10": true,
+                        "scsi0:5 (lastNotNull) 11": true,
+                        "scsi0:5 (lastNotNull) 12": true,
+                        "scsi0:5 (lastNotNull) 13": true,
+                        "scsi0:5 (lastNotNull) 14": true,
+                        "scsi0:5 (lastNotNull) 15": true,
+                        "scsi0:5 (lastNotNull) 16": true,
+                        "scsi0:5 (lastNotNull) 2": true,
+                        "scsi0:5 (lastNotNull) 3": true,
+                        "scsi0:5 (lastNotNull) 4": true,
+                        "scsi0:5 (lastNotNull) 5": true,
+                        "scsi0:5 (lastNotNull) 6": true,
+                        "scsi0:5 (lastNotNull) 7": true,
+                        "scsi0:5 (lastNotNull) 8": true,
+                        "scsi0:5 (lastNotNull) 9": true,
+                        "scsi0:6 (lastNotNull) 10": true,
+                        "scsi0:6 (lastNotNull) 11": true,
+                        "scsi0:6 (lastNotNull) 12": true,
+                        "scsi0:6 (lastNotNull) 13": true,
+                        "scsi0:6 (lastNotNull) 14": true,
+                        "scsi0:6 (lastNotNull) 15": true,
+                        "scsi0:6 (lastNotNull) 16": true,
+                        "scsi0:6 (lastNotNull) 2": true,
+                        "scsi0:6 (lastNotNull) 3": true,
+                        "scsi0:6 (lastNotNull) 4": true,
+                        "scsi0:6 (lastNotNull) 5": true,
+                        "scsi0:6 (lastNotNull) 6": true,
+                        "scsi0:6 (lastNotNull) 7": true,
+                        "scsi0:6 (lastNotNull) 8": true,
+                        "scsi0:6 (lastNotNull) 9": true,
+                        "scsi0:7 (lastNotNull) 10": true,
+                        "scsi0:7 (lastNotNull) 11": true,
+                        "scsi0:7 (lastNotNull) 12": true,
+                        "scsi0:7 (lastNotNull) 13": true,
+                        "scsi0:7 (lastNotNull) 14": true,
+                        "scsi0:7 (lastNotNull) 15": true,
+                        "scsi0:7 (lastNotNull) 16": true,
+                        "scsi0:7 (lastNotNull) 2": true,
+                        "scsi0:7 (lastNotNull) 3": true,
+                        "scsi0:7 (lastNotNull) 4": true,
+                        "scsi0:7 (lastNotNull) 5": true,
+                        "scsi0:7 (lastNotNull) 6": true,
+                        "scsi0:7 (lastNotNull) 7": true,
+                        "scsi0:7 (lastNotNull) 8": true,
+                        "scsi0:7 (lastNotNull) 9": true,
+                        "scsi0:8 (lastNotNull) 10": true,
+                        "scsi0:8 (lastNotNull) 11": true,
+                        "scsi0:8 (lastNotNull) 12": true,
+                        "scsi0:8 (lastNotNull) 13": true,
+                        "scsi0:8 (lastNotNull) 14": true,
+                        "scsi0:8 (lastNotNull) 15": true,
+                        "scsi0:8 (lastNotNull) 16": true,
+                        "scsi0:8 (lastNotNull) 2": true,
+                        "scsi0:8 (lastNotNull) 3": true,
+                        "scsi0:8 (lastNotNull) 4": true,
+                        "scsi0:8 (lastNotNull) 5": true,
+                        "scsi0:8 (lastNotNull) 6": true,
+                        "scsi0:8 (lastNotNull) 7": true,
+                        "scsi0:8 (lastNotNull) 8": true,
+                        "scsi0:8 (lastNotNull) 9": true,
+                        "scsi0:9 (lastNotNull) 10": true,
+                        "scsi0:9 (lastNotNull) 11": true,
+                        "scsi0:9 (lastNotNull) 12": true,
+                        "scsi0:9 (lastNotNull) 13": true,
+                        "scsi0:9 (lastNotNull) 14": true,
+                        "scsi0:9 (lastNotNull) 15": true,
+                        "scsi0:9 (lastNotNull) 16": true,
+                        "scsi0:9 (lastNotNull) 2": true,
+                        "scsi0:9 (lastNotNull) 3": true,
+                        "scsi0:9 (lastNotNull) 4": true,
+                        "scsi0:9 (lastNotNull) 5": true,
+                        "scsi0:9 (lastNotNull) 6": true,
+                        "scsi0:9 (lastNotNull) 7": true,
+                        "scsi0:9 (lastNotNull) 8": true,
+                        "scsi0:9 (lastNotNull) 9": true
+                      },
+                      "includeByName": {},
+                      "indexByName": {
+                        "CPU usage (lastNotNull)": 2,
+                        "Free Disk": 8,
+                        "Host memory usage (lastNotNull)": 5,
+                        "Memory size (lastNotNull)": 3,
+                        "Number of virtual CPUs (lastNotNull)": 1,
+                        "Total Disk": 6,
+                        "Used Disk": 7,
+                        "Used Memory In GB (lastNotNull)": 4,
+                        "host": 0,
+                        "scsi0:0 (lastNotNull)": 9,
+                        "scsi0:0 (lastNotNull) 1": 9,
+                        "scsi0:1 (lastNotNull)": 10,
+                        "scsi0:1 (lastNotNull) 1": 10,
+                        "scsi0:10 (lastNotNull)": 19,
+                        "scsi0:10 (lastNotNull) 1": 19,
+                        "scsi0:11 (lastNotNull)": 20,
+                        "scsi0:11 (lastNotNull) 1": 20,
+                        "scsi0:12 (lastNotNull)": 21,
+                        "scsi0:12 (lastNotNull) 1": 21,
+                        "scsi0:13 (lastNotNull)": 22,
+                        "scsi0:13 (lastNotNull) 1": 22,
+                        "scsi0:14 (lastNotNull)": 23,
+                        "scsi0:14 (lastNotNull) 1": 23,
+                        "scsi0:15 (lastNotNull)": 24,
+                        "scsi0:15 (lastNotNull) 1": 24,
+                        "scsi0:2 (lastNotNull)": 11,
+                        "scsi0:2 (lastNotNull) 1": 11,
+                        "scsi0:3 (lastNotNull)": 12,
+                        "scsi0:3 (lastNotNull) 1": 12,
+                        "scsi0:4 (lastNotNull)": 13,
+                        "scsi0:4 (lastNotNull) 1": 13,
+                        "scsi0:5 (lastNotNull)": 14,
+                        "scsi0:5 (lastNotNull) 1": 14,
+                        "scsi0:6 (lastNotNull)": 15,
+                        "scsi0:6 (lastNotNull) 1": 15,
+                        "scsi0:7 (lastNotNull)": 16,
+                        "scsi0:7 (lastNotNull) 1": 16,
+                        "scsi0:8 (lastNotNull)": 17,
+                        "scsi0:8 (lastNotNull) 1": 17,
+                        "scsi0:9 (lastNotNull)": 18,
+                        "scsi0:9 (lastNotNull) 1": 18
+                      },
+                      "renameByName": {
+                        "scsi0:0 (lastNotNull)": "scsi0:0",
+                        "scsi0:0 (lastNotNull) 1": "scsi0:0",
+                        "scsi0:1 (lastNotNull)": "scsi0:1",
+                        "scsi0:1 (lastNotNull) 1": "scsi0:1",
+                        "scsi0:10 (lastNotNull)": "scsi0:10",
+                        "scsi0:10 (lastNotNull) 1": "scsi0:10",
+                        "scsi0:11 (lastNotNull)": "scsi0:11",
+                        "scsi0:11 (lastNotNull) 1": "scsi0:11",
+                        "scsi0:12 (lastNotNull)": "scsi0:12",
+                        "scsi0:12 (lastNotNull) 1": "scsi0:12",
+                        "scsi0:13 (lastNotNull)": "scsi0:13",
+                        "scsi0:13 (lastNotNull) 1": "scsi0:13",
+                        "scsi0:14 (lastNotNull)": "scsi0:14",
+                        "scsi0:14 (lastNotNull) 1": "scsi0:14",
+                        "scsi0:15 (lastNotNull)": "scsi0:15",
+                        "scsi0:15 (lastNotNull) 1": "scsi0:15",
+                        "scsi0:2 (lastNotNull)": "scsi0:2",
+                        "scsi0:2 (lastNotNull) 1": "scsi0:2",
+                        "scsi0:3 (lastNotNull)": "scsi0:3",
+                        "scsi0:3 (lastNotNull) 1": "scsi0:3",
+                        "scsi0:4 (lastNotNull)": "scsi0:4",
+                        "scsi0:4 (lastNotNull) 1": "scsi0:4",
+                        "scsi0:5 (lastNotNull)": "scsi0:5",
+                        "scsi0:5 (lastNotNull) 1": "scsi0:5",
+                        "scsi0:6 (lastNotNull)": "scsi0:6",
+                        "scsi0:6 (lastNotNull) 1": "scsi0:6",
+                        "scsi0:7 (lastNotNull)": "scsi0:7",
+                        "scsi0:7 (lastNotNull) 1": "scsi0:7",
+                        "scsi0:8 (lastNotNull)": "scsi0:8",
+                        "scsi0:8 (lastNotNull) 1": "scsi0:8",
+                        "scsi0:9 (lastNotNull)": "scsi0:9",
+                        "scsi0:9 (lastNotNull) 1": "scsi0:9"
+                      }
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {
+                "timeFrom": "1d"
+              }
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "cellHeight": "lg",
+                "showHeader": true,
+                "sortBy": [
+                  {
+                    "desc": false,
+                    "displayName": "Used Memory In GB (lastNotNull)"
+                  }
+                ]
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "align": "center",
+                    "cellOptions": {
+                      "type": "color-text"
+                    },
+                    "filterable": false,
+                    "footer": {
+                      "reducers": [
+                        "sum"
+                      ]
+                    },
+                    "inspect": false,
+                    "wrapHeaderText": false,
+                    "wrapText": false
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Total Disk"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "bytes"
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#ff30f8",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Used Disk"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "bytes"
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#ff30f8",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Free Disk"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "bytes"
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#ff30f8",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Memory size (lastNotNull)"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "bytes"
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 254
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "yellow",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Used Memory In GB (lastNotNull)"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "bytes"
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 267
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "yellow",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "CPU usage (lastNotNull)"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "hertz"
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 222
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Number of virtual CPUs (lastNotNull)"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.width",
+                        "value": 335
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "blue",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "host"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#00fff2",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Host memory usage (lastNotNull)"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "bytes"
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 267
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "yellow",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "/^scsi\\d+:\\d+$/"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#00deff",
+                          "mode": "fixed"
+                        }
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 176
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-7": {
+        "kind": "Panel",
+        "spec": {
+          "id": 7,
+          "title": "Total Memory",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Memory size"
+                        },
+                        "itemTag": {
+                          "filter": "component: memory"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "bytes",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-9": {
+        "kind": "Panel",
+        "spec": {
+          "id": 9,
+          "title": "Total Used Memory",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [],
+                        "group": {
+                          "filter": "/^${group:regex}(\\/.+)? \\(vm\\)$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Used Memory In GB"
+                        },
+                        "itemTag": {
+                          "filter": "component: memory"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 12,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "bytes",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "blue"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      }
+    },
+    "layout": {
+      "kind": "TabsLayout",
+      "spec": {
+        "tabs": [
+          {
+            "kind": "TabsLayoutTab",
+            "spec": {
+              "title": "Overview",
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 3,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-7"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 3,
+                        "y": 0,
+                        "width": 3,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-9"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 6,
+                        "y": 0,
+                        "width": 3,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-23"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 9,
+                        "y": 0,
+                        "width": 2,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-26"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 11,
+                        "y": 0,
+                        "width": 2,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-28"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 13,
+                        "y": 0,
+                        "width": 7,
+                        "height": 13,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-18"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 20,
+                        "y": 0,
+                        "width": 4,
+                        "height": 25,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-13"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 4,
+                        "width": 3,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-11"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 3,
+                        "y": 4,
+                        "width": 3,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-12"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 6,
+                        "y": 4,
+                        "width": 3,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-10"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 9,
+                        "y": 4,
+                        "width": 2,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-24"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 11,
+                        "y": 4,
+                        "width": 2,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-27"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 8,
+                        "width": 13,
+                        "height": 7,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-20"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 13,
+                        "y": 13,
+                        "width": 7,
+                        "height": 12,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-22"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 15,
+                        "width": 13,
+                        "height": 9,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-2"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "kind": "TabsLayoutTab",
+            "spec": {
+              "title": "${subgroup:text}",
+              "layout": {
+                "kind": "AutoGridLayout",
+                "spec": {
+                  "maxColumnCount": 3,
+                  "columnWidthMode": "standard",
+                  "rowHeightMode": "standard",
+                  "fillScreen": true,
+                  "items": [
+                    {
+                      "kind": "AutoGridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-3"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "repeat": {
+                "mode": "variable",
+                "value": "subgroup"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [
+      "vmware",
+      "vcenter",
+      "zabbix",
+      "virtualization",
+      "infrastructure"
+    ],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "now-3h",
+      "to": "now",
+      "autoRefresh": "1m",
+      "autoRefreshIntervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "VMware vCenter Folder Overview (Zabbix)",
+    "variables": [
+      {
+        "kind": "DatasourceVariable",
+        "spec": {
+          "name": "datasource",
+          "pluginId": "alexanderzobnin-zabbix-datasource",
+          "refresh": "onDashboardLoad",
+          "regex": "",
+          "current": {
+            "text": "",
+            "value": ""
+          },
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "label": "Zabbix Datasource",
+          "hide": "dontHide",
+          "skipUrlSync": false,
+          "description": "Select the Zabbix datasource connected to your VMware vCenter.",
+          "allowCustomValue": false
+        }
+      },
+      {
+        "kind": "TextVariable",
+        "spec": {
+          "name": "group",
+          "current": {
+            "text": "Datacenter/Production",
+            "value": "Datacenter/Production"
+          },
+          "query": "Datacenter/Production",
+          "label": "vCenter Folder",
+          "hide": "dontHide",
+          "skipUrlSync": false,
+          "description": "Base Zabbix host group path matching your vCenter folder (e.g., Datacenter/Production). All panels and dynamic tabs follow this folder and its subfolders."
+        }
+      },
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "subgroup",
+          "current": {
+            "text": "All",
+            "value": [
+              "$__all"
+            ]
+          },
+          "label": "Subgroup",
+          "hide": "hideVariable",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "description": "Auto-discovered '(vm)' host groups: ${group} itself plus all descendants. One tab per value.",
+          "query": {
+            "kind": "DataQuery",
+            "group": "alexanderzobnin-zabbix-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "${datasource}"
+            },
+            "spec": {
+              "application": "",
+              "group": "/^${group:regex}(\\/.+)? \\(vm\\)$/",
+              "host": "",
+              "item": "",
+              "itemTag": "",
+              "queryType": "group"
+            }
+          },
+          "regex": "/^(?<value>.*?(?<text>[^\\/]+)) \\(vm\\)$/",
+          "regexApplyTo": "value",
+          "sort": "alphabeticalAsc",
+          "definition": "",
+          "options": [],
+          "multi": true,
+          "includeAll": true,
+          "allowCustomValue": false
+        }
+      }
+    ],
+    "preferences": {
+      "layout": {
+        "kind": "GridLayout",
+        "spec": {
+          "items": []
+        }
+      }
+    },
+    "description": "Monitor all VMware vCenter VMs inside a user-specified folder (and all nested subfolders) via Zabbix. Includes an aggregated Overview tab and auto-generated per-subfolder capacity tables."
+  }
+}
